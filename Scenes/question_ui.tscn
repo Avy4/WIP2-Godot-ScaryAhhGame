@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://h48l1a6pc00i"]
+
+[ext_resource type="Script" uid="uid://yo5ltmar4sur" path="res://Scripts/questionUI.gd" id="1_cw4k1"]
+[ext_resource type="Script" uid="uid://72wp74083q01" path="res://Scripts/Scripts(Resources)/question.gd" id="2_5lh2p"]
+[ext_resource type="Script" uid="uid://bog8uxk1altc2" path="res://Scripts/Scripts(Resources)/answer.gd" id="3_5lh2p"]
+
+[sub_resource type="Resource" id="Resource_mecga"]
+script = ExtResource("3_5lh2p")
+answer_string = "sasasa"
+metadata/_custom_type_script = "uid://bog8uxk1altc2"
+
+[sub_resource type="Resource" id="Resource_7qxjr"]
+script = ExtResource("3_5lh2p")
+answer_string = "sasas"
+metadata/_custom_type_script = "uid://bog8uxk1altc2"
+
+[sub_resource type="Resource" id="Resource_7v5u4"]
+script = ExtResource("3_5lh2p")
+answer_string = "sas"
+metadata/_custom_type_script = "uid://bog8uxk1altc2"
+
+[sub_resource type="Resource" id="Resource_a7db3"]
+resource_local_to_scene = true
+script = ExtResource("3_5lh2p")
+answer_string = "sasasa"
+metadata/_custom_type_script = "uid://bog8uxk1altc2"
+
+[sub_resource type="Resource" id="Resource_15rh5"]
+script = ExtResource("2_5lh2p")
+answers = Array[ExtResource("3_5lh2p")]([SubResource("Resource_mecga"), SubResource("Resource_7qxjr"), SubResource("Resource_7v5u4"), SubResource("Resource_a7db3")])
+metadata/_custom_type_script = "uid://72wp74083q01"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cw4k1"]
+
+[node name="QuestionUI" type="CanvasLayer" unique_id=740798818 node_paths=PackedStringArray("question_text", "answer_holder")]
+script = ExtResource("1_cw4k1")
+questions = Array[ExtResource("2_5lh2p")]([SubResource("Resource_15rh5")])
+question_text = NodePath("QuestionHolder/Question")
+answer_holder = NodePath("AnswerHolder")
+metadata/_custom_type_script = "uid://yo5ltmar4sur"
+
+[node name="QuestionHolder" type="Panel" parent="." unique_id=803495023]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_cw4k1")
+
+[node name="Question" type="RichTextLabel" parent="QuestionHolder" unique_id=872816868]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="AnswerHolder" type="Control" parent="." unique_id=367565431]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

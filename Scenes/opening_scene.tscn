@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cleehva606lw5"]
+
+[ext_resource type="Texture2D" uid="uid://buue1cw6tt4hd" path="res://Assets/opening_sequence.png" id="1_3ktlq"]
+[ext_resource type="Texture2D" uid="uid://dv8x8s862cx6m" path="res://Assets/Icons/icon1.png" id="2_sfksp"]
+[ext_resource type="Texture2D" uid="uid://bc5p1hdfvxi2b" path="res://Assets/Icons/icon2.png" id="3_8o1xi"]
+[ext_resource type="Texture2D" uid="uid://diiqs0gufmpxa" path="res://Assets/Icons/icon3.png" id="4_cxx7g"]
+[ext_resource type="Texture2D" uid="uid://5ewuvfjtthhl" path="res://Assets/Icons/icon4.png" id="5_qdtjl"]
+[ext_resource type="Texture2D" uid="uid://d4jrcwqqr80rb" path="res://Assets/Icons/icon5.png" id="6_8o1xi"]
+
+[node name="opening_scene" type="Node" unique_id=2040471241]
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=123570832]
+
+[node name="BackgroundTexture" type="TextureRect" parent="BackgroundLayer" unique_id=2104402011]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_3ktlq")
+expand_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Icons" type="Node" parent="BackgroundLayer" unique_id=1831264318]
+
+[node name="Icon1" type="TextureRect" parent="BackgroundLayer/Icons" unique_id=899547489]
+offset_left = 96.0
+offset_top = 104.0
+offset_right = 128.0
+offset_bottom = 136.0
+texture = ExtResource("2_sfksp")
+expand_mode = 1
+
+[node name="Icon2" type="TextureRect" parent="BackgroundLayer/Icons" unique_id=1965082917]
+offset_left = 152.0
+offset_top = 104.0
+offset_right = 184.0
+offset_bottom = 136.0
+texture = ExtResource("3_8o1xi")
+expand_mode = 1
+
+[node name="Icon3" type="TextureRect" parent="BackgroundLayer/Icons" unique_id=539953538]
+offset_left = 208.0
+offset_top = 104.0
+offset_right = 240.0
+offset_bottom = 136.0
+texture = ExtResource("4_cxx7g")
+expand_mode = 1
+
+[node name="Icon4" type="TextureRect" parent="BackgroundLayer/Icons" unique_id=2079220955]
+offset_left = 264.0
+offset_top = 104.0
+offset_right = 296.0
+offset_bottom = 136.0
+texture = ExtResource("5_qdtjl")
+expand_mode = 1
+
+[node name="Icon5" type="TextureRect" parent="BackgroundLayer/Icons" unique_id=1388317725]
+offset_left = 320.0
+offset_top = 104.0
+offset_right = 352.0
+offset_bottom = 136.0
+texture = ExtResource("6_8o1xi")
+expand_mode = 1

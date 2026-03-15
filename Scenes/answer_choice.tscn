@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bq4ogmfm6s2u3"]
+
+[ext_resource type="Script" uid="uid://dvdfwwpc8gvyx" path="res://Scripts/answer_choice.gd" id="1_7hcw3"]
+[ext_resource type="Texture2D" uid="uid://b1cb2mjhobhsh" path="res://Assets/answer.png" id="2_3prec"]
+[ext_resource type="FontFile" uid="uid://cuniwqms4uwd5" path="res://Assets/editundo.ttf" id="3_gdhwq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gdhwq"]
+size = Vector2(160, 152)
+
+[node name="AnswerChoice" type="Control" unique_id=1201616810 node_paths=PackedStringArray("answer_button", "answer_text", "timer_before_enter", "timer_before_exit")]
+layout_mode = 3
+anchors_preset = 0
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_7hcw3")
+answer_button = NodePath("AnswerButton")
+answer_text = NodePath("AnswerButton/AnswerText")
+timer_before_enter = NodePath("TimerBeforeEnter")
+timer_before_exit = NodePath("TimerBeforeExit")
+metadata/_custom_type_script = "uid://dvdfwwpc8gvyx"
+
+[node name="AnswerButton" type="TextureButton" parent="." unique_id=533098747 groups=["Answer"]]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+scale = Vector2(5, 5)
+texture_normal = ExtResource("2_3prec")
+stretch_mode = 0
+
+[node name="AnswerText" type="Label" parent="AnswerButton" unique_id=1515300216]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -5.6000004
+offset_right = 13.599998
+offset_bottom = 8.799999
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_fonts/font = ExtResource("3_gdhwq")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerBeforeEnter" type="Timer" parent="." unique_id=596361467]
+one_shot = true
+
+[node name="TimerBeforeExit" type="Timer" parent="." unique_id=666828879]
+wait_time = 3.0
+one_shot = true
+
+[node name="OverlapCheck" type="Area2D" parent="." unique_id=1782676928]
+
+[node name="Shape" type="CollisionShape2D" parent="OverlapCheck" unique_id=1636729649]
+position = Vector2(80, 84)
+shape = SubResource("RectangleShape2D_gdhwq")
+
+[connection signal="pressed" from="AnswerButton" to="." method="_on_answer_button_pressed"]
+[connection signal="timeout" from="TimerBeforeEnter" to="." method="_on_timer_before_enter_timeout"]
+[connection signal="timeout" from="TimerBeforeExit" to="." method="_on_timer_before_exit_timeout"]
+[connection signal="area_entered" from="OverlapCheck" to="." method="_on_overlap_check_area_entered"]
