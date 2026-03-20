@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6rtrh2gqtu7e"
-path="res://.godot/imported/tough-guy-1.png-5e648f0027fa89c4ad6f27ec3a24efe0.ctex"
+uid="uid://cofdh1ago2wgb"
+path="res://.godot/imported/tough-guy-3-Sheet.png-59c3e7cfeed84545cb7f01755d36c8c0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/MainScene/tough-guy-1.png"
-dest_files=["res://.godot/imported/tough-guy-1.png-5e648f0027fa89c4ad6f27ec3a24efe0.ctex"]
+source_file="res://Assets/MainScene/tough-guy-3-Sheet.png"
+dest_files=["res://.godot/imported/tough-guy-3-Sheet.png-59c3e7cfeed84545cb7f01755d36c8c0.ctex"]
 
 [params]
 

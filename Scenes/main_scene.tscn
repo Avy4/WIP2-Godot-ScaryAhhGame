@@ -1,8 +1,114 @@
 [gd_scene format=3 uid="uid://nsd3qvi1f4sc"]
 
 [ext_resource type="Texture2D" uid="uid://do1ftbfearcwe" path="res://Assets/MainScene/interrogation_table.png" id="1_6l7je"]
-[ext_resource type="Texture2D" uid="uid://c6rtrh2gqtu7e" path="res://Assets/MainScene/tough-guy-1.png" id="2_jv6wh"]
+[ext_resource type="Texture2D" uid="uid://bdnmai8y1653u" path="res://Assets/MainScene/tough-guy-1-Sheet.png" id="2_x6ack"]
+[ext_resource type="Texture2D" uid="uid://cofdh1ago2wgb" path="res://Assets/MainScene/tough-guy-3-Sheet.png" id="3_6ev3c"]
+[ext_resource type="Texture2D" uid="uid://cf502062l222t" path="res://Assets/MainScene/tough-guy-2.png" id="3_iacmt"]
 [ext_resource type="Texture2D" uid="uid://bsmwrso88fnup" path="res://Assets/MainScene/lamp.png" id="3_jv6wh"]
+[ext_resource type="PackedScene" uid="uid://h48l1a6pc00i" path="res://Scenes/question_ui.tscn" id="4_x6ack"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6ack"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ev3c"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_maf8m"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mai8y"]
+atlas = ExtResource("3_6ev3c")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76v2p"]
+atlas = ExtResource("3_6ev3c")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drdnd"]
+atlas = ExtResource("3_6ev3c")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iacmt"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1efj"]
+atlas = ExtResource("3_6ev3c")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huasi"]
+atlas = ExtResource("3_iacmt")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jv6wh"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_x6ack")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_6ev3c")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_maf8m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ev3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6ack")
+}],
+"loop": false,
+"name": &"actionStageOne",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_mai8y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76v2p")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_drdnd")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_76v2p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mai8y")
+}],
+"loop": false,
+"name": &"actionStageThree",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iacmt")
+}],
+"loop": true,
+"name": &"idleStageOne",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m1efj")
+}],
+"loop": true,
+"name": &"idleStageThree",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huasi")
+}],
+"loop": true,
+"name": &"idleStageTwo",
+"speed": 5.0
+}]
 
 [node name="MainScene" type="Node" unique_id=509993815]
 
@@ -17,22 +123,13 @@ grow_vertical = 2
 texture = ExtResource("1_6l7je")
 expand_mode = 2
 
-[node name="InterviewerTexture" type="TextureRect" parent="BackgroundLayer" unique_id=483988750]
-modulate = Color(0.59, 0.59, 0.59, 1)
-light_mask = 2
-z_index = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -176.0
-offset_top = -92.0
-offset_right = 192.0
-offset_bottom = 276.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_jv6wh")
+[node name="InterviewerSprite" type="AnimatedSprite2D" parent="BackgroundLayer" unique_id=1525670930]
+position = Vector2(576, 400)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_jv6wh")
+animation = &"actionStageOne"
+autoplay = "idleStageOne"
+frame_progress = 0.75826764
 
 [node name="LightTexture" type="TextureRect" parent="BackgroundLayer" unique_id=248494127]
 light_mask = 2
@@ -47,7 +144,9 @@ expand_mode = 1
 [node name="Light" type="DirectionalLight2D" parent="BackgroundLayer/LightTexture" unique_id=1645947580]
 position = Vector2(176, 88)
 scale = Vector2(981.1028, 46.873486)
-enabled = false
-energy = 0.3
+energy = 0.77
+blend_mode = 1
 range_layer_max = 2
 range_item_cull_mask = 2
+
+[node name="QuestionUI" parent="." unique_id=740798818 instance=ExtResource("4_x6ack")]
